@@ -25,7 +25,7 @@ export function AuthProvider({ children }) {
     if (auth?.access) {
       user = jwtDecode(auth.access);
     }
-  } catch (err) {
+  } catch {
     console.warn("Invalid JWT token");
     user = null;
   }

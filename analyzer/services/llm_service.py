@@ -1,9 +1,14 @@
+import os
+
 import requests
 
 
 class OllamaService:
-    OLLAMA_URL = "http://localhost:11434/api/generate"
-    MODEL = "mistral"
+    OLLAMA_URL = os.getenv(
+        "OLLAMA_URL",
+        "http://localhost:11434/api/generate",
+    )
+    MODEL = os.getenv("OLLAMA_MODEL", "mistral")
 
     @staticmethod
     def generate_explanation(clause_text: str, risk_reason: str) -> str:

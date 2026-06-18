@@ -1,6 +1,6 @@
 // frontend/src/pages/Dashboard.jsx
 import React, { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import API from "../api";
 import { useAuth } from "../context/AuthContext";

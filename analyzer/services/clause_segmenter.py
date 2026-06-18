@@ -102,7 +102,11 @@ def _merge_small_blocks(blocks: List[str], min_words: int = 18) -> List[str]:
             buf = b
             continue
 
-        if len(buf.split()) < min_words:
+        if (
+            len(buf.split()) < min_words
+            and not _starts_numbered(buf)
+            and not _starts_numbered(b)
+        ):
             buf = _normalize(buf + "\n\n" + b)
         else:
             out.append(buf)
@@ -132,6 +136,9 @@ def _segment_by_structure(text: str) -> List[str]:
     for i, line in enumerate(lines):
         l = (line or "").rstrip()
         nxt = (lines[i + 1].strip() if i + 1 < len(lines) else "")
+
+        if _is_junk(l):
+            continue
 
         if _starts_numbered(l) and buf:
             flush()

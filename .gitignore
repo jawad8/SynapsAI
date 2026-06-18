@@ -29,6 +29,8 @@ staticfiles/
 # Environment variables
 .env
 .env.*
+!.env.example
+!frontend/.env.example
 
 # ==============================
 # Node / React

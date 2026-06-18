@@ -1,7 +1,10 @@
 import axios from "axios";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000/api/",
+  baseURL: `${API_BASE_URL}/api/`,
 });
 
 // Attach access token automatically
@@ -35,7 +38,7 @@ API.interceptors.response.use(
 
       try {
         const res = await axios.post(
-          "http://127.0.0.1:8000/api/token/refresh/",
+          `${API_BASE_URL}/api/token/refresh/`,
           { refresh: auth.refresh }
         );
 
@@ -50,7 +53,7 @@ API.interceptors.response.use(
           `Bearer ${res.data.access}`;
 
         return API(originalRequest);
-      } catch (err) {
+      } catch {
         localStorage.removeItem("auth");
         window.location.href = "/login";
       }

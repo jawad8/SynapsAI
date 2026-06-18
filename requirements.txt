@@ -1,0 +1,12 @@
+Django>=5.2,<6.0
+djangorestframework>=3.16,<4.0
+djangorestframework-simplejwt>=5.5,<6.0
+django-cors-headers>=4.7,<5.0
+requests>=2.32,<3.0
+pdfplumber>=0.11,<1.0
+python-docx>=1.1,<2.0
+docx2pdf>=0.1.8,<1.0
+pywin32>=308; sys_platform == "win32"
+mammoth>=1.9,<2.0
+bleach>=6.2,<7.0
+
